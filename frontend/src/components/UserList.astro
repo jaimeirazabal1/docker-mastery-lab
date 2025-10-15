@@ -1,0 +1,17 @@
+---
+const { users = [] } = Astro.props;
+---
+
+<ul id="users">
+  {
+    users.length === 0 ? (
+      <li>Sin usuarios</li>
+    ) : (
+      users.map((u) => (
+        <li>
+          {u.id} · {u.name} · {u.email}
+        </li>
+      ))
+    )
+  }
+</ul>

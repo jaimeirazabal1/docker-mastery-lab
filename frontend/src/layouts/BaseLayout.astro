@@ -1,0 +1,40 @@
+---
+import "../styles/main.css";
+const { title = "Docker Mastery Lab - Frontend" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="h-full bg-gray-50">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen flex flex-col text-gray-800">
+    <header class="border-b bg-white/80 backdrop-blur sticky top-0 z-10">
+      <div
+        class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between"
+      >
+        <h1 class="text-xl sm:text-2xl font-semibold tracking-tight">
+          {title}
+        </h1>
+        <nav class="text-sm text-gray-500">
+          <a href="/" class="hover:text-gray-700">Inicio</a>
+        </nav>
+      </div>
+    </header>
+    <main class="flex-1">
+      <div class="max-w-5xl mx-auto px-4 py-6">
+        <slot />
+      </div>
+    </main>
+    <footer class="mt-8 border-t bg-white">
+      <div
+        class="max-w-5xl mx-auto px-4 py-6 text-sm text-gray-500 flex items-center justify-between"
+      >
+        <small>© {new Date().getFullYear()} Docker Mastery Lab</small>
+        <span>NGINX proxy /api → backend</span>
+      </div>
+    </footer>
+  </body>
+</html>
